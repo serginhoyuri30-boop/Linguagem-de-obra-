@@ -1,0 +1,15 @@
+{
+"name": "Linguagem de Obra",
+"short_name": "Linguagem de Obra",
+"start_url": ".",
+"display": "standalone",
+"background_color": "#0B1220",
+"theme_color": "#FF6B00",
+"icons": [
+{
+"src": "https://cdn-icons-png.flaticon.com/512/1532/1532777.png",
+"sizes": "512x512",
+"type": "image/png"
+}
+]
+}
