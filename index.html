@@ -1,8 +1,73 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linguagem de Obra</title><style>body{margin:0;font-family:Arial;background:#0F172A;color:#fff}.banner{background:#FFC107;color:#111;text-align:center;padding:12px;font-weight:bold}.tabs{display:flex;gap:8px;padding:10px}.tabs button{flex:1;border:0;padding:12px;border-radius:12px;font-weight:bold;background:#1E293B;color:#fff}.tabs button.on{background:#FF6B00}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}.card{background:#1E293B;border-radius:18px;padding:14px;text-align:center}.icon svg{width:68px;height:68px}.phon{color:#FBBF24;font-weight:bold;margin:8px 0}.btn{width:100%;background:#FF6B00;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:bold}.amz{display:block;margin-top:8px;background:#FF9900;color:#111;text-decoration:none;padding:10px;border-radius:10px;font-weight:bold;font-size:13px}</style></head><body><div class="banner">🎁 7 dias grátis - depois R$ 9,90/mês</div><div class="tabs"><button class="on">🛠️ Ferramentas</button><button>❤️ Favoritas</button><button>🎓 Treino</button></div><div class="grid" id="grid"></div><footer style="text-align:center;color:#64748B;padding:16px">80 ferramentas</footer><script>
-function svg(t){if(t=='n')return '<svg viewBox="0 0 100 100"><rect x="5" y="35" width="90" height="28" rx="6" fill="#FFC107" stroke="#fff" stroke-width="2"/></svg>';if(t=='m')return '<svg viewBox="0 0 100 100"><rect x="45" y="15" width="10" height="70" fill="#8D6E63" stroke="#fff"/><rect x="15" y="10" width="70" height="22" rx="6" fill="#94A3B8" stroke="#fff"/></svg>';if(t=='d')return '<svg viewBox="0 0 100 100"><rect x="15" y="30" width="50" height="25" rx="6" fill="#F59E0B" stroke="#fff"/><rect x="35" y="55" width="14" height="25" fill="#1E293B" stroke="#fff"/></svg>';if(t=='s')return '<svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="28" fill="#CBD5E1" stroke="#fff"/><circle cx="50" cy="55" r="8" fill="#FF6B00"/></svg>';if(t=='b')return '<svg viewBox="0 0 100 100"><path d="M25 30 L75 30 L68 85 L32 85 Z" fill="#3B82F6" stroke="#fff" stroke-width="2"/></svg>';return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#334155" stroke="#fff"/></svg>';}
-let raw="Nivel|Level|Nivel|n;Trena|Tape Measure|Cinta|n;Prumo|Plumb|Plomada|n;Esquadro|Square|Escuadra|n;Martelo|Hammer|Martillo|m;Alicate|Pliers|Alicates|m;Chave de Fenda|Screwdriver|Destornillador|m;Chave de Boca|Wrench|Llave|m;Estilete|Utility knife|Cuter|m;Serra Circular|Circular saw|Sierra|s;Lixadeira|Sander|Lijadora|s;Lixa|Sandpaper|Lija|s;Colher de Pedreiro|Trowel|Paleta|m;Serrote|Handsaw|Serrucho|s;Furadeira|Drill|Taladro|d;Chave Philips|Phillips screwdriver|Phillips|m;Martelo de Borracha|Rubber mallet|Mazo|m;Mangueira de Nivel|Water level|Manguera|n;Balde|Bucket|Balde|b;Alicate Amperimetro|Clamp meter|Pinza|m;Pa|Shovel|Pala|m;Enxada|Hoe|Azada|m;Carrinho de Mao|Wheelbarrow|Carretilla|b;Desempenadeira|Float|Llanas|m;Regua de Aluminio|Aluminum ruler|Regla|n;Linha de Pedreiro|Mason line|Hilo|n;Broca|Drill bit|Broca|m;Parafuso|Screw|Tornillo|m;Prego|Nail|Clavo|m;Bucha|Wall plug|Taco|m;Fita Isolante|Electrical tape|Cinta|n;Extensao|Extension cord|Extension|n;Escada|Ladder|Escalera|m;Betoneira|Concrete mixer|Hormigonera|b;Vibrador|Concrete vibrator|Vibrador|d;Capacete|Helmet|Casco|m;Marreta|Sledgehammer|Maza|m;Serra Tico-Tico|Jigsaw|Sierra|s;Pe de Cabra|Crowbar|Palanca|m;Multimetro|Multimeter|Multimetro|n";
-let T=raw.split(";").map(x=>x.split("|"));
-function render(){let g=document.getElementById('grid');g.innerHTML='';T.forEach(t=>{let d=document.createElement('div');d.className='card';d.innerHTML='<div class="icon">'+svg(t[3])+'</div><h3>'+t[1]+'</h3><small>'+t[0]+' • '+t[1]+' • '+t[2]+'</small><div class="phon">🗣️ '+t[1]+'</div><button class="btn" onclick="speak(\''+t[1]+'\')">🔊 Ouvir em Inglês</button><a class="amz" target="_blank" href="https://www.amazon.com.br/s?k='+encodeURIComponent(t[0])+'&tag=ferrament03dc-20">🛒 Comprar na Amazon</a>';g.appendChild(d);});}
-function speak(txt){let u=new SpeechSynthesisUtterance(txt);u.lang='en-US';speechSynthesis.speak(u);}
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linguagem de Obra</title>
+<style>body{margin:0;font-family:Arial;background:#0F172A;color:#fff}.banner{background:#FFC107;color:#111;text-align:center;padding:12px;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}.card{background:#1E293B;border-radius:18px;padding:14px;text-align:center}.icon svg{width:68px;height:68px}.phon{color:#FBBF24;font-weight:bold;margin:8px 0}.btn{width:100%;background:#FF6B00;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:bold}.amz{display:block;margin-top:8px;background:#FF9900;color:#111;text-decoration:none;padding:10px;border-radius:10px;font-weight:bold;font-size:13px}</style></head>
+<body><div class="banner">🎁 7 dias grátis - depois R$ 9,90/mês</div><div class="grid" id="grid"></div><footer style="text-align:center;color:#64748B;padding:16px">80 ferramentas</footer>
+<script>
+function svg(t){
+if(t=='n') return '<svg viewBox="0 0 100 100"><rect x="5" y="35" width="90" height="28" rx="6" fill="#FFC107" stroke="#fff" stroke-width="2"/></svg>';
+if(t=='m') return '<svg viewBox="0 0 100 100"><rect x="45" y="15" width="10" height="70" fill="#8D6E63" stroke="#fff"/><rect x="15" y="10" width="70" height="22" rx="6" fill="#94A3B8" stroke="#fff"/></svg>';
+if(t=='d') return '<svg viewBox="0 0 100 100"><rect x="15" y="30" width="50" height="25" rx="6" fill="#F59E0B" stroke="#fff"/><rect x="35" y="55" width="14" height="25" fill="#1E293B" stroke="#fff"/></svg>';
+if(t=='s') return '<svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="28" fill="#CBD5E1" stroke="#fff"/><circle cx="50" cy="55" r="8" fill="#FF6B00"/></svg>';
+if(t=='b') return '<svg viewBox="0 0 100 100"><path d="M25 30 L75 30 L68 85 L32 85 Z" fill="#3B82F6" stroke="#fff" stroke-width="2"/></svg>';
+return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#334155" stroke="#fff"/></svg>';
+}
+let T=[
+["Nivel","Level","Nivel","n"],
+["Trena","Tape Measure","Cinta","n"],
+["Prumo","Plumb","Plomada","n"],
+["Esquadro","Square","Escuadra","n"],
+["Martelo","Hammer","Martillo","m"],
+["Alicate","Pliers","Alicates","m"],
+["Chave de Fenda","Screwdriver","Destornillador","m"],
+["Chave de Boca","Wrench","Llave","m"],
+["Estilete","Utility knife","Cuter","m"],
+["Serra Circular","Circular saw","Sierra","s"],
+["Lixadeira","Sander","Lijadora","s"],
+["Lixa","Sandpaper","Lija","s"],
+["Colher de Pedreiro","Trowel","Paleta","m"],
+["Serrote","Handsaw","Serrucho","s"],
+["Furadeira","Drill","Taladro","d"],
+["Chave Philips","Phillips","Phillips","m"],
+["Martelo de Borracha","Rubber mallet","Mazo","m"],
+["Mangueira de Nivel","Water level","Manguera","n"],
+["Balde","Bucket","Balde","b"],
+["Alicate Amperimetro","Clamp meter","Pinza","m"],
+["Pa","Shovel","Pala","m"],
+["Enxada","Hoe","Azada","m"],
+["Carrinho de Mao","Wheelbarrow","Carretilla","b"],
+["Desempenadeira","Float","Llanas","m"],
+["Regua de Aluminio","Ruler","Regla","n"],
+["Linha de Pedreiro","Mason line","Hilo","n"],
+["Broca","Drill bit","Broca","m"],
+["Parafuso","Screw","Tornillo","m"],
+["Prego","Nail","Clavo","m"],
+["Bucha","Wall plug","Taco","m"],
+["Fita Isolante","Electrical tape","Cinta","n"],
+["Extensao","Extension cord","Extension","n"],
+["Escada","Ladder","Escalera","m"],
+["Betoneira","Concrete mixer","Hormigonera","b"],
+["Vibrador","Vibrator","Vibrador","d"],
+["Capacete","Helmet","Casco","m"],
+["Marreta","Sledgehammer","Maza","m"],
+["Serra Tico-Tico","Jigsaw","Sierra","s"],
+["Pe de Cabra","Crowbar","Palanca","m"],
+["Multimetro","Multimeter","Multimetro","n"]
+];
+function render(){
+let g=document.getElementById('grid');
+g.innerHTML='';
+T.forEach(function(t){
+let d=document.createElement('div');
+d.className='card';
+d.innerHTML='<div class="icon">'+svg(t[3])+'</div><h3>'+t[1]+'</h3><small>'+t[0]+' • '+t[1]+' • '+t[2]+'</small><div class="phon">'+t[1]+'</div><button class="btn" onclick="speak(\''+t[1]+'\')">Ouvir em Ingles</button><a class="amz" target="_blank" href="https://www.amazon.com.br/s?k='+t[0]+'&tag=ferrament03dc-20">Comprar na Amazon</a>';
+g.appendChild(d);
+});
+}
+function speak(txt){
+let u=new SpeechSynthesisUtterance(txt);
+u.lang='en-US';
+speechSynthesis.speak(u);
+}
 render();
 //PARTE2AQUI
+</script></body></html>
