@@ -5,87 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Linguagem de Obra</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#FFF3E0}
-header{background:#FF6B00;color:white;padding:18px;text-align:center}
-header h1{margin:0;font-size:26px}
-header p{margin:4px 0 0;opacity:.9}
-.top{display:flex;justify-content:center;gap:8px;padding:12px}
-.top button{border:0;padding:10px 16px;border-radius:20px;font-weight:bold;background:white;box-shadow:0 2px 6px #0002}
-.top button.active{background:#FF6B00;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
-.card{background:white;border-radius:18px;padding:16px;text-align:center;box-shadow:0 3px 10px #0001}
-.card svg{width:90px;height:90px}
-.card h3{margin:10px 0 2px;font-size:18px}
-.card p{margin:0;color:#666;font-size:13px}
-.listen{margin-top:10px;background:#FFE0B2;border:0;padding:8px 14px;border-radius:20px;font-weight:bold}
-footer{text-align:center;padding:20px;color:#888;font-size:13px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0F172A;color:white}
+.banner{background:#FFC107;color:#111;text-align:center;padding:14px 12px;font-weight:bold;font-size:16px;line-height:1.3}
+.tabs{display:flex;gap:10px;padding:12px;overflow-x:auto}
+.tabs button{white-space:nowrap;border:0;padding:12px 16px;border-radius:14px;font-weight:bold;font-size:15px;background:#1E293B;color:white}
+.tabs button.active{background:#FF6B00}
+.langs{display:flex;gap:10px;padding:0 12px}
+.langs button{flex:1;border:0;padding:12px;border-radius:14px;font-weight:bold;background:#1E293B;color:white;font-size:15px}
+.langs button.active{background:white;color:#111}
+.filters{display:flex;gap:10px;padding:14px 12px;overflow-x:auto}
+.filters button{white-space:nowrap;border:0;padding:9px 16px;border-radius:20px;background:#1E293B;color:#CBD5E1}
+.filters button.active{background:#FF6B00;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 12px 30px}
+.card{background:#1E293B;border-radius:20px;padding:16px 12px;text-align:center;position:relative}
+.heart{position:absolute;top:12px;right:14px;font-size:22px;cursor:pointer}
+.icon{height:80px;display:flex;align-items:center;justify-content:center}
+.icon svg{width:70px;height:70px}
+.card h3{margin:8px 0 2px;font-size:18px}
+.card small{color:#94A3B8;font-size:12px;line-height:1.3;display:block}
+.phon{color:#FBBF24;font-weight:bold;margin:10px 0;font-size:14px}
+.listen{width:100%;background:#FF6B00;color:white;border:0;padding:11px;border-radius:12px;font-weight:bold;font-size:14px}
+footer{text-align:center;padding:20px;color:#64748B;font-size:12px}
 </style>
 </head>
 <body>
-<header><h1>👷 Linguagem de Obra</h1><p id="sub">Aprenda o nome das ferramentas</p></header>
-<div class="top">
-<button class="active" onclick="setLang('pt',this)">PT 🇧🇷</button>
-<button onclick="setLang('en',this)">EN 🇺🇸</button>
-<button onclick="setLang('es',this)">ES 🇪🇸</button>
+<div class="banner">🎁 Teste grátis: faltam 7 dias - depois R$ 9,90/mês</div>
+<div class="tabs"><button class="active">🛠️ Ferramentas</button><button>❤️ Favoritas</button><button>🎓 Treino</button></div>
+<div class="langs">
+<button onclick="setLang('pt',this)">🇧🇷 PT</button>
+<button class="active" onclick="setLang('en',this)">🇺🇸 EN</button>
+<button onclick="setLang('es',this)">🇪🇸 ES</button>
+</div>
+<div class="filters">
+<button class="active" onclick="filter('all',this)">Todos</button>
+<button onclick="filter('med',this)">Medição</button>
+<button onclick="filter('geral',this)">Geral</button>
+<button onclick="filter('corte',this)">Corte</button>
+<button onclick="filter('ele',this)">Elétrica</button>
 </div>
 <div class="grid">
 
-<div class="card" data-pt="Nível" data-en="Level" data-es="Nivel">
-<svg viewBox="0 0 100 100"><rect x="5" y="35" width="90" height="28" rx="6" fill="#FFC107" stroke="#E65100" stroke-width="3"/><rect x="25" y="42" width="14" height="14" rx="7" fill="#fff" stroke="#333"/><circle cx="32" cy="49" r="3" fill="#4CAF50"/><rect x="60" y="42" width="14" height="14" rx="7" fill="#fff" stroke="#333"/><circle cx="67" cy="49" r="3" fill="#4CAF50"/></svg>
-<h3>Nível</h3><p>Level</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+<div class="card" data-cat="med" data-pt="Nível" data-en="Level" data-es="Nivel" data-ph-pt="NÍ-vel" data-ph-en="LÉ-vol" data-ph-es="ni-VÉL"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><rect x="5" y="35" width="90" height="28" rx="6" fill="#FFC107" stroke="#fff" stroke-width="2"/><rect x="25" y="42" width="14" height="14" rx="7" fill="#fff"/><circle cx="32" cy="49" r="3" fill="#22C55E"/><rect x="60" y="42" width="14" height="14" rx="7" fill="#fff"/><circle cx="67" cy="49" r="3" fill="#22C55E"/></svg></div><h3>Level</h3><small>Nível • Level • Nivel</small><div class="phon">🗣️ LÉ-vol</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
 
-<div class="card" data-pt="Prumo" data-en="Plumb" data-es="Plomada">
-<svg viewBox="0 0 100 100"><line x1="50" y1="5" x2="50" y2="55" stroke="#333" stroke-width="2" stroke-dasharray="4 3"/><path d="M50 55 L38 75 L62 75 Z" fill="#FF9800" stroke="#333" stroke-width="2"/><circle cx="50" cy="88" r="7" fill="#333"/></svg>
-<h3>Prumo</h3><p>Plumb</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+<div class="card" data-cat="med" data-pt="Trena" data-en="Tape Measure" data-es="Cinta métrica" data-ph-pt="TRÊ-na" data-ph-en="TEIP MÉ-jer" data-ph-es="SÍN-ta MÉ-tri-ka"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><rect x="10" y="35" width="55" height="45" rx="10" fill="#FFC107" stroke="#fff" stroke-width="2"/><circle cx="37" cy="58" r="10" fill="white"/><circle cx="37" cy="58" r="3" fill="#111"/><path d="M65 50 L90 50 L90 68 L65 68" fill="#fff"/><text x="68" y="62" font-size="10">3m</text></svg></div><h3>Tape Measure</h3><small>Trena • Tape Measure • Cinta métrica</small><div class="phon">🗣️ TEIP MÉ-jer</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
 
-<div class="card" data-pt="Trena" data-en="Tape Measure" data-es="Cinta métrica">
-<svg viewBox="0 0 100 100"><rect x="10" y="35" width="55" height="45" rx="10" fill="#FFC107" stroke="#333" stroke-width="3"/><circle cx="37" cy="58" r="10" fill="white" stroke="#333" stroke-width="2"/><circle cx="37" cy="58" r="3" fill="#333"/><path d="M65 50 L90 50 L90 68 L65 68" fill="#fff" stroke="#333" stroke-width="2"/><text x="68" y="62" font-size="10">3m</text></svg>
-<h3>Trena</h3><p>Tape Measure</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+<div class="card" data-cat="med" data-pt="Prumo" data-en="Plumb" data-es="Plomada" data-ph-pt="PRU-mo" data-ph-en="PLÂM" data-ph-es="plo-MÁ-da"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><line x1="50" y1="5" x2="50" y2="55" stroke="white" stroke-width="2" stroke-dasharray="4 3"/><path d="M50 55 L38 75 L62 75 Z" fill="#FF9800" stroke="white" stroke-width="2"/><circle cx="50" cy="88" r="7" fill="white"/></svg></div><h3>Plumb</h3><small>Prumo • Plumb • Plomada</small><div class="phon">🗣️ PLÂM</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
 
-<div class="card" data-pt="Esquadro" data-en="Square" data-es="Escuadra">
-<svg viewBox="0 0 100 100"><path d="M15 85 L15 15 L30 15 L30 70 L85 70 L85 85 Z" fill="#FF9800" stroke="#333" stroke-width="3"/></svg>
-<h3>Esquadro</h3><p>Square</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+<div class="card" data-cat="med" data-pt="Esquadro" data-en="Square" data-es="Escuadra" data-ph-pt="es-QUA-dro" data-ph-en="SKWÉR" data-ph-es="es-KUÁ-dra"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><path d="M15 85 L15 15 L30 15 L30 70 L85 70 L85 85 Z" fill="#FF9800" stroke="white" stroke-width="2"/></svg></div><h3>Square</h3><small>Esquadro • Square • Escuadra</small><div class="phon">🗣️ SKWÉR</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
 
-<div class="card" data-pt="Martelo" data-en="Hammer" data-es="Martillo">
-<svg viewBox="0 0 100 100"><rect x="45" y="15" width="10" height="70" rx="5" fill="#8D6E63" stroke="#333" stroke-width="2"/><rect x="15" y="10" width="70" height="22" rx="6" fill="#78909C" stroke="#333" stroke-width="2"/></svg>
-<h3>Martelo</h3><p>Hammer</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+<div class="card" data-cat="geral" data-pt="Martelo" data-en="Hammer" data-es="Martillo" data-ph-pt="mar-TÊ-lo" data-ph-en="HÉ-mer" data-ph-es="mar-TÍ-jo"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><rect x="45" y="15" width="10" height="70" rx="5" fill="#8D6E63" stroke="white" stroke-width="2"/><rect x="15" y="10" width="70" height="22" rx="6" fill="#94A3B8" stroke="white" stroke-width="2"/></svg></div><h3>Hammer</h3><small>Martelo • Hammer • Martillo</small><div class="phon">🗣️ HÉ-mer</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
 
-<div class="card" data-pt="Chave de Fenda" data-en="Screwdriver" data-es="Destornillador">
-<svg viewBox="0 0 100 100"><rect x="42" y="10" width="16" height="40" rx="8" fill="#F44336" stroke="#333" stroke-width="2"/><rect x="47" y="50" width="6" height="30" fill="#B0BEC5" stroke="#333"/><path d="M50 80 L47 92 L53 92 Z" fill="#78909C" stroke="#333"/></svg>
-<h3>Chave de Fenda</h3><p>Screwdriver</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+<div class="card" data-cat="geral" data-pt="Alicate" data-en="Pliers" data-es="Alicates" data-ph-pt="a-li-CÁ-te" data-ph-en="PLÁI-ers" data-ph-es="a-li-KÁ-tes"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><path d="M35 15 L50 45 L45 50 L30 25 Z" fill="#94A3B8" stroke="white" stroke-width="2"/><path d="M65 15 L50 45 L55 50 L70 25 Z" fill="#94A3B8" stroke="white" stroke-width="2"/><circle cx="50" cy="50" r="5" fill="#FFC107" stroke="white"/><path d="M42 55 L30 85 L38 85 L48 58 Z" fill="#EF4444" stroke="white" stroke-width="2"/><path d="M58 55 L70 85 L62 85 L52 58 Z" fill="#EF4444" stroke="white" stroke-width="2"/></svg></div><h3>Pliers</h3><small>Alicate • Pliers • Alicates</small><div class="phon">🗣️ PLÁI-ers</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
 
-<div class="card" data-pt="Alicate" data-en="Pliers" data-es="Alicates">
-<svg viewBox="0 0 100 100"><path d="M35 15 L50 45 L45 50 L30 25 Z" fill="#78909C" stroke="#333" stroke-width="2"/><path d="M65 15 L50 45 L55 50 L70 25 Z" fill="#78909C" stroke="#333" stroke-width="2"/><circle cx="50" cy="50" r="5" fill="#FFC107" stroke="#333"/><path d="M42 55 L30 85 L38 85 L48 58 Z" fill="#F44336" stroke="#333" stroke-width="2"/><path d="M58 55 L70 85 L62 85 L52 58 Z" fill="#F44336" stroke="#333" stroke-width="2"/></svg>
-<h3>Alicate</h3><p>Pliers</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+<div class="card" data-cat="geral" data-pt="Chave de Fenda" data-en="Screwdriver" data-es="Destornillador" data-ph-pt="CHÁ-ve de FÊN-da" data-ph-en="SKRU-drai-ver" data-ph-es="des-tor-ni-ja-DÓR"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><rect x="42" y="10" width="16" height="40" rx="8" fill="#EF4444" stroke="white" stroke-width="2"/><rect x="47" y="50" width="6" height="30" fill="#CBD5E1" stroke="white"/><path d="M50 80 L47 92 L53 92 Z" fill="#94A3B8"/></svg></div><h3>Screwdriver</h3><small>Chave de Fenda • Screwdriver • Destornillador</small><div class="phon">🗣️ SKRU-drai-ver</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
 
-<div class="card" data-pt="Chave de Boca" data-en="Wrench" data-es="Llave">
-<svg viewBox="0 0 100 100"><circle cx="50" cy="28" r="16" fill="none" stroke="#78909C" stroke-width="10"/><rect x="44" y="42" width="12" height="48" rx="6" fill="#78909C" stroke="#333" stroke-width="2"/></svg>
-<h3>Chave de Boca</h3><p>Wrench</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+<div class="card" data-cat="geral" data-pt="Chave de Boca" data-en="Wrench" data-es="Llave" data-ph-pt="CHÁ-ve de BÔ-ca" data-ph-en="RÊNTCH" data-ph-es="JÁ-ve"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><circle cx="50" cy="28" r="16" fill="none" stroke="#94A3B8" stroke-width="10"/><rect x="44" y="42" width="12" height="48" rx="6" fill="#94A3B8" stroke="white" stroke-width="2"/></svg></div><h3>Wrench</h3><small>Chave de Boca • Wrench • Llave</small><div class="phon">🗣️ RÊNTCH</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="corte" data-pt="Estilete" data-en="Utility knife" data-es="Cúter" data-ph-pt="es-ti-LÊ-te" data-ph-en="iu-TÍ-li-ti NAIF" data-ph-es="KÚ-ter"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><rect x="15" y="55" width="45" height="14" rx="4" fill="#1E293B" stroke="white" stroke-width="2"/><path d="M60 55 L90 45 L90 62 L60 69 Z" fill="#CBD5E1" stroke="white"/></svg></div><h3>Utility knife</h3><small>Estilete • Utility knife • Cúter</small><div class="phon">🗣️ iu-TÍ-li-ti NAIF</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="corte" data-pt="Serra Circular" data-en="Circular saw" data-es="Sierra circular" data-ph-pt="SÉ-ha" data-ph-en="SÊR-kiu-lar SÓ" data-ph-es="SIÉ-rra sir-ku-LAR"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="28" fill="#CBD5E1" stroke="white" stroke-width="2"/><circle cx="50" cy="55" r="8" fill="#FF6B00"/><rect x="20" y="20" width="45" height="10" rx="4" fill="#F59E0B" stroke="white"/></svg></div><h3>Circular saw</h3><small>Serra Circular • Circular saw • Sierra circular</small><div class="phon">🗣️ SÊR-kiu-lar SÓ</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="geral" data-pt="Lixadeira" data-en="Sander" data-es="Lijadora" data-ph-pt="li-xa-DEI-ra" data-ph-en="SÉN-der" data-ph-es="li-ha-DÓ-ra"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><rect x="15" y="45" width="70" height="22" rx="8" fill="#F59E0B" stroke="white" stroke-width="2"/><rect x="25" y="67" width="50" height="10" rx="4" fill="#94A3B8" stroke="white"/></svg></div><h3>Sander</h3><small>Lixadeira • Sander • Lijadora</small><div class="phon">🗣️ SÉN-der</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="geral" data-pt="Lixa" data-en="Sandpaper" data-es="Lija" data-ph-pt="LI-xa" data-ph-en="SÉND-pei-per" data-ph-es="LÍ-ha"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><rect x="30" y="15" width="40" height="65" rx="3" fill="#E2E8F0" stroke="white" stroke-width="2"/><line x1="35" y1="25" x2="65" y2="25" stroke="#94A3B8"/><line x1="35" y1="35" x2="65" y2="35" stroke="#94A3B8"/><line x1="35" y1="45" x2="65" y2="45" stroke="#94A3B8"/></svg></div><h3>Sandpaper</h3><small>Lixa • Sandpaper • Lija</small><div class="phon">🗣️ SÉND-pei-per</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="geral" data-pt="Colher de Pedreiro" data-en="Trowel" data-es="Paleta" data-ph-pt="co-LHÉR de pe-DREI-ro" data-ph-en="TRÁU-ol" data-ph-es="pa-LÉ-ta"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><path d="M20 70 L55 30 L70 45 L35 85 Z" fill="#CBD5E1" stroke="white" stroke-width="2"/><rect x="60" y="60" width="25" height="10" rx="5" fill="#8D6E63" stroke="white"/></svg></div><h3>Trowel</h3><small>Colher de Pedreiro • Trowel • Paleta</small><div class="phon">🗣️ TRÁU-ol</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="corte" data-pt="Serrote" data-en="Handsaw" data-es="Serrucho" data-ph-pt="se-RRÓ-te" data-ph-en="HÉND-só" data-ph-es="se-RRÚ-tcho"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><path d="M15 50 L85 35 L85 55 L15 65 Z" fill="#CBD5E1" stroke="white" stroke-width="2"/><rect x="10" y="40" width="12" height="30" rx="4" fill="#F59E0B" stroke="white"/></svg></div><h3>Handsaw</h3><small>Serrote • Handsaw • Serrucho</small><div class="phon">🗣️ HÉND-só</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="ele" data-pt="Furadeira" data-en="Drill" data-es="Taladro" data-ph-pt="fu-ra-DEI-ra" data-ph-en="DRÍU" data-ph-es="ta-LÁ-dro"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><rect x="15" y="30" width="50" height="25" rx="6" fill="#F59E0B" stroke="white" stroke-width="2"/><rect x="35" y="55" width="14" height="25" rx="4" fill="#1E293B" stroke="white"/><rect x="65" y="35" width="20" height="6" fill="#CBD5E1"/></svg></div><h3>Drill</h3><small>Furadeira • Drill • Taladro</small><div class="phon">🗣️ DRÍU</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="ele" data-pt="Chave Philips" data-en="Phillips screwdriver" data-es="Destornillador Phillips" data-ph-pt="CHÁ-ve FÍ-lips" data-ph-en="FÍ-lips SKRU-drai-ver" data-ph-es="des-tor-ni-ja-DÓR FÍ-lips"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><rect x="42" y="10" width="16" height="40" rx="8" fill="#3B82F6" stroke="white" stroke-width="2"/><rect x="47" y="50" width="6" height="30" fill="#CBD5E1"/><path d="M47 80 L53 80 L50 92 Z" fill="#94A3B8"/></svg></div><h3>Phillips screwdriver</h3><small>Chave Philips • Phillips screwdriver • Destornillador Phillips</small><div class="phon">🗣️ FÍ-lips SKRU-drai-ver</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="geral" data-pt="Martelo de Borracha" data-en="Rubber mallet" data-es="Mazo de goma" data-ph-pt="mar-TÊ-lo de bo-RRÁ-cha" data-ph-en="RÁ-ber MÉ-let" data-ph-es="MÁ-so de GÔ-ma"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><rect x="45" y="30" width="10" height="55" rx="5" fill="#8D6E63" stroke="white"/><rect x="20" y="10" width="60" height="24" rx="8" fill="#111" stroke="white" stroke-width="2"/></svg></div><h3>Rubber mallet</h3><small>Martelo de Borracha • Rubber mallet • Mazo de goma</small><div class="phon">🗣️ RÁ-ber MÉ-let</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="med" data-pt="Mangueira de Nível" data-en="Water level hose" data-es="Manguera de nivel" data-ph-pt="man-GUEI-ra de NÍ-vel" data-ph-en="UÓ-ter LÉ-vol RÔUS" data-ph-es="man-GUÉ-ra de ni-VÉL"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><path d="M15 30 Q50 70 85 30" fill="none" stroke="#22C55E" stroke-width="8"/><circle cx="15" cy="30" r="6" fill="#3B82F6"/><circle cx="85" cy="30" r="6" fill="#3B82F6"/></svg></div><h3>Water level hose</h3><small>Mangueira de Nível • Water level hose • Manguera de nivel</small><div class="phon">🗣️ UÓ-ter LÉ-vol RÔUS</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="geral" data-pt="Balde" data-en="Bucket" data-es="Balde" data-ph-pt="BÁL-de" data-ph-en="BÂ-ket" data-ph-es="BÁL-de"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><path d="M25 30 L75 30 L68 85 L32 85 Z" fill="#3B82F6" stroke="white" stroke-width="2"/><path d="M25 30 Q50 10 75 30" fill="none" stroke="white" stroke-width="3"/></svg></div><h3>Bucket</h3><small>Balde • Bucket • Balde</small><div class="phon">🗣️ BÂ-ket</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
+
+<div class="card" data-cat="ele" data-pt="Alicate Amperímetro" data-en="Clamp meter" data-es="Pinza amperimétrica" data-ph-pt="a-li-CÁ-te am-pe-RÍ-me-tro" data-ph-en="KLÉMP MÍ-ter" data-ph-es="PÍN-sa am-pe-ri-MÉ-tri-ka"><span class="heart" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><div class="icon"><svg viewBox="0 0 100 100"><circle cx="50" cy="35" r="18" fill="none" stroke="#F59E0B" stroke-width="8"/><rect x="35" y="50" width="30" height="35" rx="6" fill="#1E293B" stroke="white" stroke-width="2"/><rect x="42" y="58" width="16" height="10" fill="#22C55E"/></svg></div><h3>Clamp meter</h3><small>Alicate Amperímetro • Clamp meter • Pinza amperimétrica</small><div class="phon">🗣️ KLÉMP MÍ-ter</div><button class="listen" onclick="speak(this)">🔊 Ouvir em Inglês</button></div>
 
 </div>
-<footer>Feito para quem vive de obra 🧡</footer>
+<footer>Feito para quem vive de obra 🧡 • 20 ferramentas</footer>
 <script>
-let langAtual='pt';
+let langAtual='en';
 let langs={'pt':'pt-BR','en':'en-US','es':'es-ES'};
-let subs={'pt':'Aprenda o nome das ferramentas','en':'Learn the name of the tools','es':'Aprende el nombre de las herramientas'};
-let listenTxt={'pt':'🔊 Ouvir','en':'🔊 Listen','es':'🔊 Escuchar'};
+let listenTxt={'pt':'🔊 Ouvir em Português','en':'🔊 Ouvir em Inglês','es':'🔊 Ouvir em Espanhol'};
 function setLang(l,btn){
 langAtual=l;
-document.querySelectorAll('.top button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-document.getElementById('sub').innerText=subs[l];
+document.querySelectorAll('.langs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
 document.querySelectorAll('.card').forEach(c=>{
 c.querySelector('h3').innerText=c.dataset[l];
-c.querySelector('p').innerText=c.dataset.en;
+c.querySelector('.phon').innerText='🗣️ '+c.dataset['ph-'+l];
 c.querySelector('.listen').innerText=listenTxt[l];
 });
 }
 function speak(btn){
 let card=btn.closest('.card');
-let texto=card.dataset[langAtual];
-let u=new SpeechSynthesisUtterance(texto);
-u.lang=langs[langAtual];
-speechSynthesis.speak(u);
+let u=new SpeechSynthesisUtterance(card.dataset[langAtual]);
+u.lang=langs[langAtual];speechSynthesis.speak(u);
+}
+function filter(cat,btn){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+document.querySelectorAll('.card').forEach(c=>{c.style.display=(cat=='all'||c.dataset.cat==cat)?'block':'none';});
 }
 </script>
 </body>
