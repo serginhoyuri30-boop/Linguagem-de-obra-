@@ -1,100 +1,295 @@
+
 <!DOCTYPE html>
-<html lang="pt"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
 <title>Linguagem de Obra</title>
 <style>
-body{margin:0;font-family:Arial;background:#0F172A;color:#fff}
-.banner{background:#FFC107;color:#111;text-align:center;padding:12px;font-weight:bold}
-.tabs{display:flex;gap:8px;padding:10px}
-.tabs button{flex:1;border:0;padding:12px;border-radius:12px;font-weight:bold;background:#1E293B;color:#fff}
-.tabs button.on{background:#FF6B00}
-.filt{display:flex;gap:8px;padding:0 10px 10px;overflow-x:auto}
-.filt button{white-space:nowrap;border:0;padding:8px 14px;border-radius:20px;background:#1E293B;color:#CBD5E1}
-.filt button.on{background:#FF6B00;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 20px}
-.card{background:#1E293B;border-radius:18px;padding:14px;text-align:center;position:relative}
-.heart{position:absolute;top:10px;right:12px;font-size:22px}
-.icon svg{width:68px;height:68px}
-.phon{color:#FBBF24;font-weight:bold;margin:8px 0;font-size:13px}
-.btn{width:100%;background:#FF6B00;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:bold}
-.amz{display:block;margin-top:8px;background:#FF9900;color:#111;text-decoration:none;padding:10px;border-radius:10px;font-weight:bold;font-size:13px}
-.treino{background:#1E293B;margin:0 12px 14px;padding:16px;border-radius:16px;text-align:center}
-</style></head>
+body{
+margin:0;
+font-family:Arial;
+background:#0F172A;
+color:#fff
+}
+.top{
+background:#FF6B00;
+text-align:center;
+padding:12px;
+font-size:13px
+}
+.top a{
+background:#111;
+color:#fff;
+padding:10px 18px;
+border-radius:20px;
+text-decoration:none;
+font-weight:bold;
+display:inline-block;
+margin-top:6px
+}
+.top2{
+background:#FFC107;
+color:#111;
+text-align:center;
+padding:8px;
+font-size:12px
+}
+.search{
+margin:12px;
+padding:12px;
+background:#1E293B;
+border-radius:14px
+}
+.search input{
+width:100%;
+background:transparent;
+border:0;
+color:#fff;
+font-size:16px;
+outline:none
+}
+.tabs{
+display:flex;
+gap:8px;
+padding:0 12px
+}
+.tabs button{
+flex:1;
+border:0;
+padding:12px;
+border-radius:14px;
+font-weight:bold;
+background:#1E293B;
+color:#fff
+}
+.tabs button.on{
+background:#FF6B00
+}
+.langs{
+display:flex;
+gap:8px;
+padding:10px 12px
+}
+.langs button{
+flex:1;
+border:0;
+padding:11px;
+border-radius:12px;
+font-weight:bold;
+background:#1E293B;
+color:#fff
+}
+.langs button.on{
+background:#fff;
+color:#111
+}
+.filt{
+display:flex;
+gap:8px;
+padding:0 12px 12px;
+overflow-x:auto
+}
+.filt button{
+white-space:nowrap;
+border:0;
+padding:8px 16px;
+border-radius:20px;
+background:#1E293B;
+color:#CBD5E1
+}
+.filt button.on{
+background:#FF6B00;
+color:#fff
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+padding:0 12px 20px
+}
+.card{
+background:#1E293B;
+border-radius:18px;
+padding:16px 12px;
+text-align:center;
+position:relative
+}
+.heart{
+position:absolute;
+top:10px;
+right:12px;
+font-size:22px
+}
+.phon{
+color:#FBBF24;
+font-weight:bold;
+margin:8px 0;
+font-size:13px
+}
+.btn{
+width:100%;
+background:#FF6B00;
+color:#fff;
+border:0;
+padding:11px;
+border-radius:12px;
+font-weight:bold
+}
+.amz{
+display:block;
+margin-top:8px;
+background:#FF9900;
+color:#111;
+text-decoration:none;
+padding:10px;
+border-radius:10px;
+font-weight:bold;
+font-size:13px
+}
+.treino{
+background:#1E293B;
+margin:0 12px 14px;
+padding:16px;
+border-radius:16px;
+text-align:center
+}
+</style>
+</head>
 <body>
-<div class="banner">🎁 7 dias grátis - depois R$ 9,90/mês</div>
+<div style="text-align:center">
+<img src="logo.png"
+style="width:140px;border-radius:18px">
+</div>
+<div class="top">
+By Sérgio Yuri • Mestre da Obra
+<br>
+<a href="https://go.hotmart.com/W109299381B"
+target="_blank">
+👉 ASSINAR POR R$ 9,90 / MÊS
+</a>
+</div>
+<div class="top2">
+🎁 7 dias grátis - depois R$ 9,90/mês
+</div>
+<div class="search">
+<input id="busca"
+placeholder="🔍 Pesquisar... ex: martelo"
+oninput="buscar()">
+</div>
 <div class="tabs">
-<button id="b-all" class="on" onclick="tab('all')">🛠️ Ferramentas</button>
-<button id="b-fav" onclick="tab('fav')">❤️ Favoritas</button>
-<button id="b-tre" onclick="tab('tre')">🎓 Treino</button>
+<button id="b-all" class="on"
+onclick="tab('all')">
+🛠️ Ferramentas
+</button>
+<button id="b-fav"
+onclick="tab('fav')">
+❤️ Favoritas (<span id="fav-n">0</span>)
+</button>
+<button id="b-tre"
+onclick="tab('tre')">
+🎓 Treino
+</button>
+</div>
+<div class="langs">
+<button onclick="setLang('pt',this)">
+🇧🇷 PT
+</button>
+<button class="on"
+onclick="setLang('en',this)">
+🇺🇸 EN
+</button>
+<button onclick="setLang('es',this)">
+🇪🇸 ES
+</button>
 </div>
 <div class="filt">
-<button class="on" onclick="filt('all',this)">Todos</button>
-<button onclick="filt('med',this)">Medição</button>
-<button onclick="filt('geral',this)">Geral</button>
-<button onclick="filt('corte',this)">Corte</button>
-<button onclick="filt('ele',this)">Elétrica</button>
-<button onclick="filt('ped',this)">Pedreiro</button>
+<button class="on"
+onclick="filt('all',this)">
+Todos
+</button>
+<button onclick="filt('geral',this)">
+Geral
+</button>
+<button onclick="filt('med',this)">
+Medição
+</button>
+<button onclick="filt('corte',this)">
+Corte
+</button>
+<button onclick="filt('ele',this)">
+Elétrica
+</button>
+<button onclick="filt('ped',this)">
+Pedreiro
+</button>
 </div>
-<div id="treino" class="treino" style="display:none">
+<div id="treino" class="treino"
+style="display:none">
 <h3>🎓 Qual é essa?</h3>
-<div id="t-perg"></div>
-<p id="t-nome" style="color:#FBBF24;font-weight:bold">???</p>
-<button onclick="novoTreino()" style="background:#FF6B00;color:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:bold">Sortear outra</button>
-<button onclick="mostrar()" style="background:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:bold">Ver resposta</button>
+<p id="t-perg"
+style="font-size:18px"></p>
+<p id="t-nome"
+style="color:#FBBF24;font-weight:bold">
+???
+</p>
+<button onclick="novoTreino()"
+style="background:#FF6B00;color:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:bold">
+Sortear outra
+</button>
+<button onclick="mostrar()"
+style="background:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:bold">
+Ver resposta
+</button>
 </div>
 <div class="grid" id="grid"></div>
-<footer style="text-align:center;color:#64748B;padding:16px">Feito para quem vive de obra 🧡 • 40 ferramentas</footer>
+<footer style="text-align:center;color:#64748B;padding:16px">
+Feito para quem vive de obra 🧡
+</footer>
 <script>
-function svg(t){
-if(t=='n') return '<svg viewBox="0 0 100 100"><rect x="5" y="35" width="90" height="28" rx="6" fill="#FFC107" stroke="#fff" stroke-width="2"/><circle cx="32" cy="49" r="6" fill="#fff"/><circle cx="67" cy="49" r="6" fill="#fff"/></svg>';
-if(t=='m') return '<svg viewBox="0 0 100 100"><rect x="45" y="15" width="10" height="70" rx="4" fill="#8D6E63" stroke="#fff"/><rect x="15" y="10" width="70" height="22" rx="6" fill="#94A3B8" stroke="#fff"/></svg>';
-if(t=='d') return '<svg viewBox="0 0 100 100"><rect x="15" y="30" width="50" height="25" rx="6" fill="#F59E0B" stroke="#fff"/><rect x="35" y="55" width="14" height="25" rx="4" fill="#1E293B" stroke="#fff"/><rect x="65" y="35" width="16" height="6" fill="#CBD5E1"/></svg>';
-if(t=='s') return '<svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="28" fill="#CBD5E1" stroke="#fff"/><circle cx="50" cy="55" r="8" fill="#FF6B00"/><rect x="20" y="18" width="45" height="10" rx="4" fill="#F59E0B" stroke="#fff"/></svg>';
-if(t=='b') return '<svg viewBox="0 0 100 100"><path d="M25 30 L75 30 L68 85 L32 85 Z" fill="#3B82F6" stroke="#fff" stroke-width="2"/><path d="M25 30 Q50 10 75 30" fill="none" stroke="#fff" stroke-width="3"/></svg>';
-if(t=='c') return '<svg viewBox="0 0 100 100"><path d="M20 55 Q20 20 50 20 Q80 20 80 55 L80 65 L20 65 Z" fill="#FFC107" stroke="#fff" stroke-width="2"/></svg>';
-return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#334155" stroke="#fff"/></svg>';
-}
+let langAtual='en';
 let T=[
-["Nivel","Level","Nivel","n","med"],
-["Trena","Tape Measure","Cinta","n","med"],
-["Prumo","Plumb","Plomada","n","med"],
-["Esquadro","Square","Escuadra","n","med"],
-["Martelo","Hammer","Martillo","m","geral"],
-["Alicate","Pliers","Alicates","m","geral"],
-["Chave de Fenda","Screwdriver","Destornillador","m","geral"],
-["Chave de Boca","Wrench","Llave","m","geral"],
-["Estilete","Utility knife","Cuter","m","corte"],
-["Serra Circular","Circular saw","Sierra","s","corte"],
-["Lixadeira","Sander","Lijadora","s","geral"],
-["Lixa","Sandpaper","Lija","s","geral"],
-["Colher de Pedreiro","Trowel","Paleta","m","ped"],
-["Serrote","Handsaw","Serrucho","s","corte"],
-["Furadeira","Drill","Taladro","d","ele"],
-["Chave Philips","Phillips","Phillips","m","geral"],
-["Martelo de Borracha","Rubber mallet","Mazo","m","geral"],
-["Mangueira de Nivel","Water level","Manguera","n","med"],
-["Balde","Bucket","Balde","b","ped"],
-["Alicate Amperimetro","Clamp meter","Pinza","m","ele"],
-["Pa","Shovel","Pala","m","ped"],
-["Enxada","Hoe","Azada","m","ped"],
-["Carrinho de Mao","Wheelbarrow","Carretilla","b","ped"],
-["Desempenadeira","Float","Llanas","m","ped"],
-["Regua de Aluminio","Ruler","Regla","n","med"],
-["Linha de Pedreiro","Mason line","Hilo","n","ped"],
-["Broca","Drill bit","Broca","m","ele"],
-["Parafuso","Screw","Tornillo","m","geral"],
-["Prego","Nail","Clavo","m","geral"],
-["Bucha","Wall plug","Taco","m","geral"],
-["Fita Isolante","Electrical tape","Cinta","n","ele"],
-["Extensao","Extension cord","Extension","n","ele"],
-["Escada","Ladder","Escalera","m","geral"],
-["Betoneira","Concrete mixer","Hormigonera","b","ped"],
-["Vibrador","Vibrator","Vibrador","d","ped"],
-["Capacete","Helmet","Casco","c","geral"],
-["Marreta","Sledgehammer","Maza","m","geral"],
-["Serra Tico-Tico","Jigsaw","Sierra","s","corte"],
-["Pe de Cabra","Crowbar","Palanca","m","geral"],
-["Multimetro","Multimeter","Multimetro","n","ele"]
+["Martelo","Hammer","Martillo","HE-mer","geral"],
+["Chave de fenda","Screwdriver","Destornillador","SCRU-drai-ver","geral"],
+["Alicate","Pliers","Alicates","PLAI-ers","geral"],
+["Trena","Tape measure","Cinta metrica","TEIP ME-jer","med"],
+["Nivel","Level","Nivel","LE-vol","med"],
+["Prumo","Plumb","Plomada","PLAM","med"],
+["Esquadro","Square","Escuadra","SKWER","med"],
+["Chave de Boca","Wrench","Llave","RENTCH","geral"],
+["Estilete","Utility knife","Cuter","NAIF","corte"],
+["Serra Circular","Circular saw","Sierra","SER-kiu-lar SO","corte"],
+["Lixadeira","Sander","Lijadora","SEN-der","geral"],
+["Lixa","Sandpaper","Lija","SEND-pei-per","geral"],
+["Colher de Pedreiro","Trowel","Paleta","TRAU-ol","ped"],
+["Serrote","Handsaw","Serrucho","HEND-so","corte"],
+["Furadeira","Drill","Taladro","DRIU","ele"],
+["Chave Philips","Phillips","Phillips","FI-lips","geral"],
+["Martelo de Borracha","Rubber mallet","Mazo","RA-ber ME-let","geral"],
+["Mangueira de Nivel","Water level","Manguera","UO-ter LE-vol","med"],
+["Balde","Bucket","Balde","BA-ket","ped"],
+["Alicate Amperimetro","Clamp meter","Pinza","KLEMP MI-ter","ele"],
+["Pa","Shovel","Pala","SHO-vol","ped"],
+["Enxada","Hoe","Azada","ROU","ped"],
+["Carrinho de Mao","Wheelbarrow","Carretilla","UIU-be-rrou","ped"],
+["Desempenadeira","Float","Llanas","FLOUT","ped"],
+["Regua de Aluminio","Ruler","Regla","RU-ler","med"],
+["Linha de Pedreiro","Mason line","Hilo","MEI-son LAIN","ped"],
+["Broca","Drill bit","Broca","DRIU BIT","ele"],
+["Parafuso","Screw","Tornillo","SKRU","geral"],
+["Prego","Nail","Clavo","NEIL","geral"],
+["Bucha","Wall plug","Taco","UOL PLAG","geral"],
+["Fita Isolante","Electrical tape","Cinta","TEIP","ele"],
+["Extensao","Extension cord","Extension","ex-TEN-chon","ele"],
+["Escada","Ladder","Escalera","LE-der","geral"],
+["Betoneira","Concrete mixer","Hormigonera","KON-krit MIK-ser","ped"],
+["Vibrador","Vibrator","Vibrador","vai-BREI-tor","ped"],
+["Capacete","Helmet","Casco","HEL-met","geral"],
+["Marreta","Sledgehammer","Maza","SLED-re-mer","geral"],
+["Serra Tico-Tico","Jigsaw","Sierra","DJI-gue-so","corte"],
+["Pe de Cabra","Crowbar","Palanca","KROU-bar","geral"],
+["Multimetro","Multimeter","Multimetro","mul-TI-mi-ter","ele"]
 ];
 function render(){
 let g=document.getElementById('grid');
@@ -103,23 +298,66 @@ T.forEach(function(t){
 let d=document.createElement('div');
 d.className='card';
 d.setAttribute('data-cat',t[4]);
+d.setAttribute('data-pt',t[0]);
+d.setAttribute('data-en',t[1]);
+d.setAttribute('data-es',t[2]);
 d.setAttribute('data-nome',t[1]);
-d.innerHTML='<span class="heart" onclick="this.innerText=this.innerText==\'🤍\'?\'❤️\':\'🤍\'">🤍</span><div class="icon">'+svg(t[3])+'</div><h3>'+t[1]+'</h3><small>'+t[0]+' • '+t[1]+' • '+t[2]+'</small><div class="phon">'+t[1]+'</div><button class="btn" onclick="speak(\''+t[1]+'\')">🔊 Ouvir em Inglês</button><a class="amz" target="_blank" href="https://www.amazon.com.br/s?k='+t[0]+'&tag=ferrament03dc-20">🛒 Comprar na Amazon</a>';
+d.innerHTML='<span class="heart" onclick="fav(this)">🤍</span>';
+d.innerHTML+='<h3>'+t[1]+'</h3>';
+d.innerHTML+='<small style="color:#94A3B8">'+t[0]+' • '+t[1]+' • '+t[2]+'</small>';
+d.innerHTML+='<div class="phon">🗣️ '+t[3]+'</div>';
+d.innerHTML+='<button class="btn" onclick="speak(this)">🔊 Ouvir em Inglês</button>';
+d.innerHTML+='<a class="amz" target="_blank" href="https://www.amazon.com.br/s?k='+t[0]+'&tag=ferrament03dc-20">🛒 Comprar na Amazon</a>';
 g.appendChild(d);
 });
 }
-function speak(txt){
+function fav(el){
+el.innerText=el.innerText=='🤍'?'❤️':'🤍';
+let n=document.querySelectorAll('.heart');
+let c=0;
+n.forEach(function(h){
+if(h.innerText=='❤️') c++;
+});
+document.getElementById('fav-n').innerText=c;
+}
+function speak(btn){
+let card=btn.parentElement;
+let txt=card.getAttribute('data-'+langAtual);
 let u=new SpeechSynthesisUtterance(txt);
-u.lang='en-US';
+u.lang=langAtual=='pt'?'pt-BR':langAtual=='en'?'en-US':'es-ES';
 speechSynthesis.speak(u);
+}
+function setLang(l,btn){
+langAtual=l;
+let bs=document.querySelectorAll('.langs button');
+bs.forEach(function(b){
+b.classList.remove('on');
+});
+btn.classList.add('on');
+let cs=document.querySelectorAll('.card');
+cs.forEach(function(c){
+c.querySelector('h3').innerText=c.getAttribute('data-'+l);
+});
 }
 function filt(cat,btn){
 let bs=document.querySelectorAll('.filt button');
-bs.forEach(function(b){b.classList.remove('on')});
+bs.forEach(function(b){
+b.classList.remove('on');
+});
 btn.classList.add('on');
-let cards=document.querySelectorAll('.card');
-cards.forEach(function(c){
-c.style.display=(cat=='all'||c.getAttribute('data-cat')==cat)?'block':'none';
+let cs=document.querySelectorAll('.card');
+cs.forEach(function(c){
+let ok=cat=='all';
+if(c.getAttribute('data-cat')==cat) ok=true;
+c.style.display=ok?'block':'none';
+});
+}
+function buscar(){
+let v=document.getElementById('busca').value.toLowerCase();
+let cs=document.querySelectorAll('.card');
+cs.forEach(function(c){
+let txt=c.innerText.toLowerCase();
+c.style.display=txt.includes(v)?'block':'none';
 });
 }
 function tab(t){
@@ -131,7 +369,9 @@ document.getElementById('grid').style.display='grid';
 if(t=='all'){
 document.getElementById('b-all').classList.add('on');
 let cs=document.querySelectorAll('.card');
-cs.forEach(function(c){c.style.display='block'});
+cs.forEach(function(c){
+c.style.display='block';
+});
 }
 if(t=='fav'){
 document.getElementById('b-fav').classList.add('on');
@@ -142,7 +382,7 @@ let f=c.querySelector('.heart').innerText=='❤️';
 c.style.display=f?'block':'none';
 if(f) tem=true;
 });
-if(!tem) alert('Favorita alguma apertando no coração!');
+if(!tem) alert('Favorita alguma!');
 }
 if(t=='tre'){
 document.getElementById('b-tre').classList.add('on');
@@ -155,11 +395,15 @@ let atual=null;
 function novoTreino(){
 let cs=document.querySelectorAll('.card');
 atual=cs[Math.floor(Math.random()*cs.length)];
-document.getElementById('t-perg').innerHTML=atual.querySelector('.icon').innerHTML;
+document.getElementById('t-perg').innerText=atual.getAttribute('data-'+langAtual);
 document.getElementById('t-nome').innerText='???';
 }
 function mostrar(){
-if(atual) document.getElementById('t-nome').innerText=atual.getAttribute('data-nome');
+if(atual){
+document.getElementById('t-nome').innerText=atual.getAttribute('data-'+langAtual);
+}
 }
 render();
-</script></body></html>
+</script>
+</body>
+</html>
