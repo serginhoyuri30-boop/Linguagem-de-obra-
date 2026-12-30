@@ -2,75 +2,91 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Linguagem de Obra - Sérgio Yuri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linguagem de Obra</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0B1220;color:white;padding-bottom:30px}
-header{background:linear-gradient(135deg,#FF8A00,#FF6B00);padding:24px 16px 20px;text-align:center;border-radius:0 0 28px 28px}
-header h1{margin:10px 0 4px;font-size:29px}
-header p{margin:0;font-size:13px}
-.top{padding:12px 14px;position:sticky;top:0;background:#0B1220;z-index:20}
-.searchBox{display:flex;background:#1A2436;border-radius:14px;padding:12px}
-.searchBox input{flex:1;background:none;border:none;outline:none;color:white;font-size:15px}
-.tabs{display:flex;gap:8px;margin-top:12px}
-.tabs button{flex:1;padding:13px 6px;border:none;border-radius:14px;background:#1E293B;color:white;font-weight:800;font-size:13px}
-.tabs button.active{background:#FF8A00}
-.langs{display:flex;gap:8px;margin-top:10px}
-.langs button{flex:1;padding:10px;border:none;border-radius:12px;background:#1E293B;color:white;font-weight:700}
-.langs button.active{background:white;color:#111}
-.cats{display:flex;gap:8px;overflow:auto;padding:10px 0}
-.cats button{white-space:nowrap;padding:9px 15px;border-radius:20px;border:1px solid #334155;background:#1E293B;color:white}
-.cats button.active{background:#FF8A00}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
-.card{background:#162033;border-radius:20px;padding:16px 12px;text-align:center;position:relative}
-.card.fav{border:2px solid #FF8A00}
-.favBtn{position:absolute;top:6px;right:8px;background:none;border:none;font-size:19px}
-.card .emoji{font-size:48px}
-.card h3{margin:10px 0 2px;font-size:16px}
-.card small{color:#94A3B8;font-size:11px;display:block}
-.pron{color:#FFB800;font-size:12px;font-weight:700;margin:7px 0}
-.btn{width:100%;padding:11px;border:none;border-radius:12px;background:#FF8A00;color:white;font-weight:800}
-.quiz{background:#162033;margin:14px;border-radius:22px;padding:22px;text-align:center}
-.quiz .big{font-size:80px}
-.quiz button.opt{display:block;width:100%;padding:15px;margin:9px 0;border:none;border-radius:14px;background:#2A3650;color:white;font-size:16px;font-weight:700}
-.quiz button.opt.correct{background:#22C55E}
-.quiz button.opt.wrong{background:#EF4444}
-.nextBtn{background:#FF8A00;color:white;font-weight:800;padding:14px;border:none;border-radius:14px;width:100%}
-#paywall{display:none;position:fixed;inset:0;background:#0B1220;z-index:999;padding:24px;text-align:center;overflow:auto}
-.payBtn{display:block;padding:17px;border-radius:16px;font-weight:900;text-decoration:none;font-size:17px;margin:10px 0}
+body{margin:0;font-family:Arial,sans-serif;background:#FFF3E0}
+header{background:#FF6B00;color:white;padding:18px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;opacity:.9}
+.top{display:flex;justify-content:center;gap:8px;padding:12px}
+.top button{border:0;padding:10px 16px;border-radius:20px;font-weight:bold;background:white;box-shadow:0 2px 6px #0002}
+.top button.active{background:#FF6B00;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
+.card{background:white;border-radius:18px;padding:16px;text-align:center;box-shadow:0 3px 10px #0001}
+.card svg{width:90px;height:90px}
+.card h3{margin:10px 0 2px;font-size:18px}
+.card p{margin:0;color:#666;font-size:13px}
+.listen{margin-top:10px;background:#FFE0B2;border:0;padding:8px 14px;border-radius:20px;font-weight:bold}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </style>
 </head>
 <body>
-<div id="trialBanner" style="display:none;background:#FFB800;color:#111;text-align:center;padding:11px;font-weight:800;position:sticky;top:0;z-index:99"></div>
-<header><span style="background:#111;color:#FFB800;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800">⭐ 50 FERRAMENTAS • 3 IDIOMAS • ÁUDIO</span><h1>🔨 Linguagem de Obra</h1><p>By Sérgio Yuri • Mestre da Obra</p></header>
+<header><h1>👷 Linguagem de Obra</h1><p id="sub">Aprenda o nome das ferramentas</p></header>
 <div class="top">
-<div class="searchBox">🔍 <input id="search" placeholder="Pesquisar... ex: martelo" oninput="render()"></div>
-<div class="tabs"><button id="tabTools" class="active" onclick="showTab('tools')">🛠️ Ferramentas</button><button id="tabFav" onclick="showTab('fav')">❤️ Favoritas (<span id="favCount">0</span>)</button><button id="tabQuiz" onclick="showTab('quiz')">🎮 Treino</button></div>
-<div class="langs"><button onclick="setLang('pt',this)" class="active">🇧🇷 PT</button><button onclick="setLang('en',this)">🇺🇸 EN</button><button onclick="setLang('es',this)">🇪🇸 ES</button></div>
-<div id="searchArea"><div class="cats" id="cats"></div></div>
+<button class="active" onclick="setLang('pt',this)">PT 🇧🇷</button>
+<button onclick="setLang('en',this)">EN 🇺🇸</button>
+<button onclick="setLang('es',this)">ES 🇪🇸</button>
 </div>
-<div id="toolsView"><div class="grid" id="grid"></div></div>
-<div id="favView" style="display:none"><div class="grid" id="favGrid"></div></div>
-<div id="quizView" style="display:none"><div class="quiz"><p style="font-weight:800;color:#FFB800">🏆 Pontos: <span id="score">0</span> | ✅ Acertos: <span id="hits">0</span></p><div class="big" id="quizEmoji">🔨</div><h2 id="quizQ">Como se fala MARTELO em inglês?</h2><div id="quizOpts"></div><p id="quizFeedback"></p><button class="nextBtn" onclick="nextQuiz()">➡️ Próxima ➡️</button></div></div>
-<div id="paywall"><div style="font-size:64px">🔒</div><h2>Seus 7 dias grátis acabaram!</h2><p>Quer continuar destravando seu inglês da obra?</p><div style="background:#162033;border-radius:18px;padding:18px;margin:18px 0;text-align:left;line-height:1.9"><b>✅ 50 ferramentas com áudio</b><br><b>✅ Modo Treino ilimitado</b><br><b>✅ Favoritas salvas</b></div><a href="https://go.hotmart.com/W109299381B?off=a3omxufl" class="payBtn" style="background:#FF8A00;color:white">💳 PAGAR R$ 9,90 / MÊS</a><a href="https://go.hotmart.com/W109299381B?off=a3omxufl" class="payBtn" style="background:white;color:#111">🔥 QUERO CONTINUAR - R$ 9,90</a><p>Já pagou? <a href="#" onclick="unlockWithCode();return false" style="color:#FFB800">Clique aqui e coloque seu código</a></p></div>
+<div class="grid">
+
+<div class="card" data-pt="Nível" data-en="Level" data-es="Nivel">
+<svg viewBox="0 0 100 100"><rect x="5" y="35" width="90" height="28" rx="6" fill="#FFC107" stroke="#E65100" stroke-width="3"/><rect x="25" y="42" width="14" height="14" rx="7" fill="#fff" stroke="#333"/><circle cx="32" cy="49" r="3" fill="#4CAF50"/><rect x="60" y="42" width="14" height="14" rx="7" fill="#fff" stroke="#333"/><circle cx="67" cy="49" r="3" fill="#4CAF50"/></svg>
+<h3>Nível</h3><p>Level</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+
+<div class="card" data-pt="Prumo" data-en="Plumb" data-es="Plomada">
+<svg viewBox="0 0 100 100"><line x1="50" y1="5" x2="50" y2="55" stroke="#333" stroke-width="2" stroke-dasharray="4 3"/><path d="M50 55 L38 75 L62 75 Z" fill="#FF9800" stroke="#333" stroke-width="2"/><circle cx="50" cy="88" r="7" fill="#333"/></svg>
+<h3>Prumo</h3><p>Plumb</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+
+<div class="card" data-pt="Trena" data-en="Tape Measure" data-es="Cinta métrica">
+<svg viewBox="0 0 100 100"><rect x="10" y="35" width="55" height="45" rx="10" fill="#FFC107" stroke="#333" stroke-width="3"/><circle cx="37" cy="58" r="10" fill="white" stroke="#333" stroke-width="2"/><circle cx="37" cy="58" r="3" fill="#333"/><path d="M65 50 L90 50 L90 68 L65 68" fill="#fff" stroke="#333" stroke-width="2"/><text x="68" y="62" font-size="10">3m</text></svg>
+<h3>Trena</h3><p>Tape Measure</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+
+<div class="card" data-pt="Esquadro" data-en="Square" data-es="Escuadra">
+<svg viewBox="0 0 100 100"><path d="M15 85 L15 15 L30 15 L30 70 L85 70 L85 85 Z" fill="#FF9800" stroke="#333" stroke-width="3"/></svg>
+<h3>Esquadro</h3><p>Square</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+
+<div class="card" data-pt="Martelo" data-en="Hammer" data-es="Martillo">
+<svg viewBox="0 0 100 100"><rect x="45" y="15" width="10" height="70" rx="5" fill="#8D6E63" stroke="#333" stroke-width="2"/><rect x="15" y="10" width="70" height="22" rx="6" fill="#78909C" stroke="#333" stroke-width="2"/></svg>
+<h3>Martelo</h3><p>Hammer</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+
+<div class="card" data-pt="Chave de Fenda" data-en="Screwdriver" data-es="Destornillador">
+<svg viewBox="0 0 100 100"><rect x="42" y="10" width="16" height="40" rx="8" fill="#F44336" stroke="#333" stroke-width="2"/><rect x="47" y="50" width="6" height="30" fill="#B0BEC5" stroke="#333"/><path d="M50 80 L47 92 L53 92 Z" fill="#78909C" stroke="#333"/></svg>
+<h3>Chave de Fenda</h3><p>Screwdriver</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+
+<div class="card" data-pt="Alicate" data-en="Pliers" data-es="Alicates">
+<svg viewBox="0 0 100 100"><path d="M35 15 L50 45 L45 50 L30 25 Z" fill="#78909C" stroke="#333" stroke-width="2"/><path d="M65 15 L50 45 L55 50 L70 25 Z" fill="#78909C" stroke="#333" stroke-width="2"/><circle cx="50" cy="50" r="5" fill="#FFC107" stroke="#333"/><path d="M42 55 L30 85 L38 85 L48 58 Z" fill="#F44336" stroke="#333" stroke-width="2"/><path d="M58 55 L70 85 L62 85 L52 58 Z" fill="#F44336" stroke="#333" stroke-width="2"/></svg>
+<h3>Alicate</h3><p>Pliers</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+
+<div class="card" data-pt="Chave de Boca" data-en="Wrench" data-es="Llave">
+<svg viewBox="0 0 100 100"><circle cx="50" cy="28" r="16" fill="none" stroke="#78909C" stroke-width="10"/><rect x="44" y="42" width="12" height="48" rx="6" fill="#78909C" stroke="#333" stroke-width="2"/></svg>
+<h3>Chave de Boca</h3><p>Wrench</p><button class="listen" onclick="speak(this)">🔊 Ouvir</button></div>
+
+</div>
+<footer>Feito para quem vive de obra 🧡</footer>
 <script>
-let lang='pt',cat='Todos',favs=JSON.parse(localStorage.getItem('favs')||'[]'),score=0,hits=0,current=null;
-const tools=[["Martelo","Hammer","Martillo","🔨","HÉ-mer","Geral"],["Chave de fenda","Screwdriver","Destornillador","🪛","SCRU-drai-ver","Geral"],["Alicate","Pliers","Alicates","🛠️","PLAI-ers","Geral"],["Trena","Tape measure","Cinta métrica","📏","TEIP MÉ-jer","Medição"],["Nível","Level","Nivel","📐","LÉ-vel","Medição"],["Serrote","Handsaw","Serrucho","🪚","HÉND-só","Corte"],["Furadeira","Drill","Taladro","🔫","DRIL","Elétrica"],["Parafusadeira","Screw gun","Atornillador","🔧","SCRU-gan","Elétrica"],["Parafuso","Screw","Tornillo","🔩","SCRU","Fixação"],["Prego","Nail","Clavo","📌","NEIL","Fixação"],["Porca","Nut","Tuerca","🔩","NAT","Fixação"],["Arruela","Washer","Arandela","⭕","UÓ-xer","Fixação"],["Chave inglesa","Wrench","Llave inglesa","🔧","RENTCH","Geral"],["Chave Allen","Allen key","Llave Allen","🔑","É-len KI","Geral"],["Esquadro","Square","Escuadra","📐","SKUÉR","Medição"],["Prumo","Plumb bob","Plomada","🧭","PLAM-bób","Medição"],["Estilete","Utility knife","Cúter","🔪","iu-TÍ-li-ti NAIF","Corte"],["Serra circular","Circular saw","Sierra circular","🪚","SÊR-kiu-lar SÓ","Corte"],["Lixadeira","Sander","Lijadora","🪚","SÉN-der","Elétrica"],["Lixa","Sandpaper","Lija","📄","SÉND-pei-per","Acabamento"],["Pá","Shovel","Pala","🪏","XÔ-vel","Obra"],["Enxada","Hoe","Azada","⛏️","RÔU","Obra"],["Carrinho de mão","Wheelbarrow","Carretilla","🛒","UÍL-bé-rou","Obra"],["Balde","Bucket","Balde","🪣","BÁ-ket","Obra"],["Colher de pedreiro","Trowel","Paleta","🥄","TRÁU-el","Obra"],["Betoneira","Concrete mixer","Hormigonera","🚧","CÓN-crit MÍK-ser","Obra"],["Escada","Ladder","Escalera","🪜","LÉ-der","Acesso"],["Andaime","Scaffold","Andamio","🏗️","SKÉ-fold","Acesso"],["Capacete","Helmet","Casco","⛑️","HÉL-met","EPI"],["Luvas","Gloves","Guantes","🧤","GLÂVS","EPI"],["Óculos de proteção","Safety glasses","Gafas","🥽","SÊIF-ti GLÉ-sis","EPI"],["Botina","Work boots","Botas","🥾","UÊRK BUTS","EPI"],["Extensão","Extension cord","Extensión","🔌","eks-TÉN-xion CORD","Elétrica"],["Tomada","Outlet","Enchufe","🔌","ÁUT-let","Elétrica"],["Fio elétrico","Wire","Cable","🔌","UÁI-er","Elétrica"],["Fita isolante","Electrical tape","Cinta aislante","🎗️","e-LÉ-tri-cal TEIP","Elétrica"],["Tubo PVC","PVC pipe","Tubo PVC","🛠️","PI-VI-CI PAIP","Hidráulica"],["Torneira","Faucet","Grifo","🚰","FÓ-set","Hidráulica"],["Vaso sanitário","Toilet","Inodoro","🚽","TÓI-let","Hidráulica"],["Pia","Sink","Lavabo","🚿","SINK","Hidráulica"],["Tinta","Paint","Pintura","🎨","PEINT","Pintura"],["Rolo de pintura","Paint roller","Rodillo","🖌️","PEINT RÔ-ler","Pintura"],["Pincel","Brush","Brocha","🖌️","BRÂX","Pintura"],["Massa corrida","Putty","Masilla","🧴","PÂ-ti","Pintura"],["Cimento","Cement","Cemento","🧱","se-MÉNT","Obra"],["Tijolo","Brick","Ladrillo","🧱","BRÍK","Obra"],["Areia","Sand","Arena","⏳","SÉND","Obra"],["Telha","Roof tile","Teja","🏠","RUF TAIL","Obra"],["Viga","Beam","Viga","🏗️","BIM","Obra"],["Porta","Door","Puerta","🚪","DÓR","Obra"]];
-function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.8;speechSynthesis.speak(u);}
-function setLang(l,b){lang=l;document.querySelectorAll('.langs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render();}
-function setCat(c){cat=c;render();}
-function toggleFav(n){favs.includes(n)?favs=favs.filter(f=>f!==n):favs.push(n);localStorage.setItem('favs',JSON.stringify(favs));render();}
-function showTab(t){document.getElementById('toolsView').style.display=t==='tools'?'block':'none';document.getElementById('favView').style.display=t==='fav'?'block':'none';document.getElementById('quizView').style.display=t==='quiz'?'block':'none';document.getElementById('searchArea').style.display=t==='quiz'?'none':'block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.getElementById(t==='tools'?'tabTools':t==='fav'?'tabFav':'tabQuiz').classList.add('active');if(t==='quiz')nextQuiz();render();}
-function card(t){const n=lang==='pt'?t[0]:lang==='en'?t[1]:t[2];const f=favs.includes(t[0]);return `<div class="card ${f?'fav':''}"><button class="favBtn" onclick="toggleFav('${t[0]}')">${f?'❤️':'🤍'}</button><div class="emoji">${t[3]}</div><h3>${n}</h3><small>${t[0]} • ${t[1]} • ${t[2]}</small><div class="pron">${lang==='en'?'🗣️ '+t[4]:''}</div><button class="btn" onclick="speak('${t[1]}')">🔊 Ouvir em Inglês</button></div>`;}
-function render(){const q=(document.getElementById('search')?.value||'').toLowerCase();const cats=['Todos','Geral','Medição','Corte','Elétrica','Fixação','Obra','EPI','Hidráulica','Pintura','Acabamento','Acesso'];document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===cat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');const fil=tools.filter(t=>{const n=lang==='pt'?t[0]:lang==='en'?t[1]:t[2];return (cat==='Todos'||t[5]===cat)&&n.toLowerCase().includes(q);});document.getElementById('grid').innerHTML=fil.map(card).join('');const favT=tools.filter(t=>favs.includes(t[0]));document.getElementById('favGrid').innerHTML=favT.length?favT.map(card).join(''):'<p style="text-align:center;padding:20px">Você ainda não favoritou nada.</p>';document.getElementById('favCount').innerText=favs.length;}
-function nextQuiz(){const s=[...tools].sort(()=>Math.random()-0.5);current=s[0];const o=[current,...s.slice(1,3)].sort(()=>Math.random()-0.5);document.getElementById('quizEmoji').innerText=current[3];document.getElementById('quizQ').innerText=`Como se fala "${current[0]}" em inglês?`;document.getElementById('quizFeedback').innerText='';document.getElementById('quizOpts').innerHTML=o.map(x=>`<button class="opt" onclick="checkQuiz(this,'${x[1]}')">${x[1]}</button>`).join('');}
-function checkQuiz(b,a){if(a===current[1]){b.classList.add('correct');document.getElementById('quizFeedback').innerText='✅ Isso mesmo! '+current[1];score+=10;hits++;speak(current[1]);}else{b.classList.add('wrong');document.getElementById('quizFeedback').innerText='❌ O certo é: '+current[1];}document.getElementById('score').innerText=score;document.getElementById('hits').innerText=hits;}
-let start=localStorage.getItem('trial_start');if(!start){start=Date.now();localStorage.setItem('trial_start',start);}
-let paid=localStorage.getItem('paid')==='true';let daysUsed=Math.floor((Date.now()-Number(start))/86400000);let daysLeft=7-daysUsed;
-if(!paid&&daysUsed>=7){document.getElementById('paywall').style.display='block';}else if(!paid){let b=document.getElementById('trialBanner');b.style.display='block';b.innerHTML=`🎁 Teste grátis: faltam <b>${daysLeft} dias</b> - depois R$ 9,90/mês`;}
-function unlockWithCode(){let c=prompt('Digite seu código:');if(c==='OBRA2026'){localStorage.setItem('paid','true');alert('Liberado!');location.reload();}else{alert('Código inválido. Fala com o Sérgio.');}}
-render();nextQuiz();
+let langAtual='pt';
+let langs={'pt':'pt-BR','en':'en-US','es':'es-ES'};
+let subs={'pt':'Aprenda o nome das ferramentas','en':'Learn the name of the tools','es':'Aprende el nombre de las herramientas'};
+let listenTxt={'pt':'🔊 Ouvir','en':'🔊 Listen','es':'🔊 Escuchar'};
+function setLang(l,btn){
+langAtual=l;
+document.querySelectorAll('.top button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('sub').innerText=subs[l];
+document.querySelectorAll('.card').forEach(c=>{
+c.querySelector('h3').innerText=c.dataset[l];
+c.querySelector('p').innerText=c.dataset.en;
+c.querySelector('.listen').innerText=listenTxt[l];
+});
+}
+function speak(btn){
+let card=btn.closest('.card');
+let texto=card.dataset[langAtual];
+let u=new SpeechSynthesisUtterance(texto);
+u.lang=langs[langAtual];
+speechSynthesis.speak(u);
+}
 </script>
 </body>
 </html>
